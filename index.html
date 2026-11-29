@@ -637,13 +637,13 @@ body.is-locked{overflow:hidden}
 
 /* ---------- 게시판 다이얼로그 ---------- */
 .bdlg{
-  width:100%;max-width:min(680px,calc(100vw - 28px));max-height:calc(100vh - 36px);
+  width:100%;max-width:min(680px,calc(100vw - 28px));max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);
   border:0;padding:0;background:transparent;overflow:visible
 }
 .bdlg::backdrop{background:rgba(10,10,12,.62)}
 .bdlg__inner{
   background:#fff;border:1px solid var(--line);box-shadow:0 40px 100px -60px rgba(10,10,12,.9);
-  padding:clamp(22px,3vw,34px);max-height:calc(100vh - 36px);overflow:auto
+  padding:clamp(22px,3vw,34px);max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow:auto
 }
 .bdlg__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
 .bdlg__head h3{margin:0;font-size:1.16rem}
@@ -683,6 +683,22 @@ body.is-locked{overflow:hidden}
 #readGate[hidden],#readBody[hidden],#adminAnswerWrap[hidden],#adminSave[hidden],
 #readAnswerWrap[hidden],#readPending[hidden],#writeDone[hidden],#writePane[hidden]{display:none}
 .bdlg__done .bdlg__foot{justify-content:center}
+/* 모바일: 비밀글 쓰기 폼이 390×660·360×640에서도 '비밀글 등록' 버튼까지 한 화면에 들어오도록 압축
+   (아주 작은 화면은 다이얼로그 내부 스크롤로 안전하게 처리) */
+@media (max-width:600px){
+  .bdlg{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+  .bdlg__inner{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:16px 18px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .bdlg__head{margin-bottom:12px}
+  .bdlg__head h3{font-size:1.06rem}
+  .bdlg__close{width:30px;height:30px}
+  .bdlg__inner .field{margin-bottom:12px}
+  .bdlg__inner .field label{font-size:10.5px;margin-bottom:5px}
+  .bdlg__inner .field input,.bdlg__inner .field textarea{padding:8px 2px 9px;font-size:15px}
+  .bdlg__inner .field textarea{min-height:84px;line-height:1.6}
+  .bdlg__note{font-size:11.5px;line-height:1.6;margin-bottom:10px}
+  .bdlg__foot{margin-top:12px;gap:8px 12px}
+  .bdlg__done{padding:24px 18px}
+}
 
 /* ============================ LOCATION ============================ */
 .location{background:var(--stone);color:var(--text)}
