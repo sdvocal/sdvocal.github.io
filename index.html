@@ -182,6 +182,11 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.0
 }
 .nav__link:hover,.nav__link.is-active{color:#141519}
 .nav__link:hover::after,.nav__link.is-active::after{right:0}
+.nav__no{
+  font-family:var(--display);font-size:9.5px;letter-spacing:.1em;margin-right:6px;
+  color:currentColor;opacity:.5;vertical-align:1.5px
+}
+.nav__link.is-active .nav__no,.nav__link:hover .nav__no{opacity:.8;color:var(--gold-ink)}
 .nav__cta{margin-left:6px}
 .nav__cta .btn{padding:12px 20px;font-size:13px}
 
@@ -476,6 +481,10 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.0
 }
 .badge svg{width:13px;height:13px;flex:none}
 
+/* 상단 문의 CTA (바로 글쓰기) */
+.consult__cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 clamp(26px,3.2vw,34px)}
+.consult__cta-hint{margin:0;font-size:12.5px;line-height:1.6;color:#82838A}
+
 .board{background:#fff;border:1px solid var(--line);box-shadow:0 50px 110px -85px rgba(10,10,12,.9)}
 .board__cols,.post__sum{display:grid;grid-template-columns:52px 86px minmax(0,1fr) 84px 62px;gap:14px;align-items:center}
 .board__cols{
@@ -626,9 +635,15 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.0
   display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;
   padding:clamp(18px,2.4vw,26px) clamp(18px,2.6vw,32px);background:#FCFCFD
 }
-.board__hint{margin:0;flex:1;min-width:150px;font-size:12px;line-height:1.6;color:#96979E}
+.board__write-link{
+  display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--gold-ink);
+  padding-bottom:3px;border-bottom:1px solid var(--gold-line);transition:color .2s,border-color .2s
+}
+.board__write-link svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.board__write-link:hover{color:var(--text);border-color:rgba(17,17,20,.4)}
+.board__write-link:hover svg{transform:translateX(3px)}
 .board__admin{
-  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9A9BA2;
+  margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9A9BA2;
   border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s
 }
 .board__admin:hover{color:var(--gold-ink);border-color:var(--gold-line)}
@@ -1115,10 +1130,11 @@ dialog.privacy::backdrop{background:rgba(8,8,10,.62);backdrop-filter:blur(3px)}
       </span>
     </a>
     <nav class="nav__menu" aria-label="주요 메뉴">
-      <a class="nav__link" href="#director">Director</a>
-      <a class="nav__link" href="#curriculum">Curriculum</a>
-      <a class="nav__link" href="#showcase">Channel</a>
-      <a class="nav__link" href="#location">Location</a>
+      <a class="nav__link" href="#director"><span class="nav__no">01</span>Director</a>
+      <a class="nav__link" href="#curriculum"><span class="nav__no">02</span>Curriculum</a>
+      <a class="nav__link" href="#consult"><span class="nav__no">03</span>Consultation</a>
+      <a class="nav__link" href="#showcase"><span class="nav__no">04</span>Channel</a>
+      <a class="nav__link" href="#location"><span class="nav__no">05</span>Location</a>
     </nav>
     <div class="nav__cta">
       <a class="btn btn--gold btn--sm" href="#consult">1:1 문의</a>
@@ -1133,8 +1149,8 @@ dialog.privacy::backdrop{background:rgba(8,8,10,.62);backdrop-filter:blur(3px)}
   <ul class="mnav__list">
     <li><a href="#director"><small>01</small>Director · 원장 소개</a></li>
     <li><a href="#curriculum"><small>02</small>Curriculum · 커리큘럼</a></li>
-    <li><a href="#showcase"><small>03</small>Channel · 채널</a></li>
-    <li><a href="#consult"><small>04</small>Consultation · 1:1 문의</a></li>
+    <li><a href="#consult"><small>03</small>Consultation · 1:1 문의</a></li>
+    <li><a href="#showcase"><small>04</small>Channel · 채널</a></li>
     <li><a href="#location"><small>05</small>Location · 오시는 길</a></li>
   </ul>
   <div class="mnav__foot">
@@ -1372,66 +1388,12 @@ dialog.privacy::backdrop{background:rgba(8,8,10,.62);backdrop-filter:blur(3px)}
   </div>
 </section>
 
-<!-- ============================ SHOWCASE ============================ -->
-<section class="section showcase" id="showcase">
-  <div class="sparkles" aria-hidden="true">
-    <svg class="sparkle s6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
-    <svg class="sparkle s7" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
-    <svg class="sparkle s8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
-    <svg class="sparkle s9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
-    <svg class="sparkle s18 sparkle--light" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
-    <svg class="sparkle s19 sparkle--deep" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
-    <svg class="sparkle s20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
-    <svg class="sparkle s21 sparkle--light" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
-    <svg class="sparkle s22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
-    <svg class="sparkle s23 sparkle--deep" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
-  </div>
-  <div class="wrap">
-    <div class="showcase__head">
-      <div>
-        <p class="eyebrow reveal"><span class="num">03</span>Channel</p>
-        <h2 class="h2 reveal d1">목소리는,<br><em>밖에서도 증명됩니다.</em></h2>
-      </div>
-      <p class="lede reveal d2">
-        매일 올라가는 보컬 리뷰와 레슨 현장. 어떤 방식으로 가르치는지,
-        영상으로 먼저 확인해 보세요.
-      </p>
-    </div>
-
-    <div class="channels">
-      <a class="channel reveal" href="https://www.youtube.com/@ygvocalcoach" target="_blank" rel="noopener">
-        <div class="channel__top">
-          <span class="channel__icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.5-.45-5.17a2.9 2.9 0 0 0-2.05-2.06C18.83 4.3 12 4.3 12 4.3s-6.83 0-8.5.47A2.9 2.9 0 0 0 1.45 6.83C1 8.5 1 12 1 12s0 3.5.45 5.17a2.9 2.9 0 0 0 2.05 2.06C5.17 19.7 12 19.7 12 19.7s6.83 0 8.5-.47a2.9 2.9 0 0 0 2.05-2.06C23 15.5 23 12 23 12zM9.9 15.4V8.6l5.9 3.4-5.9 3.4z"/></svg>
-          </span>
-          <span class="channel__ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </div>
-        <b>@ygvocalcoach</b>
-        <span>YouTube</span>
-        <p>보컬 리뷰 · 명곡 분석 · 레슨 클립. 매일 업로드되는 채널.</p>
-      </a>
-
-      <a class="channel reveal d1" href="https://blog.naver.com/cd3000xl" target="_blank" rel="noopener">
-        <div class="channel__top">
-          <span class="channel__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4.5h9.6L19 8.9V19.5H5z" stroke-linejoin="round"/><path d="M14.2 4.6v4.4h4.4" stroke-linejoin="round"/><path d="M8.2 12.4h7.6M8.2 16h5.2" stroke-linecap="round"/></svg>
-          </span>
-          <span class="channel__ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </div>
-        <b>@cd3000xl</b>
-        <span>Naver Blog</span>
-        <p>레슨 이야기와 학원 소식, 목소리에 대한 기록.</p>
-      </a>
-    </div>
-  </div>
-</section>
-
 <!-- ============================ CONSULT ============================ -->
 <section class="section consult" id="consult">
   <div class="wrap">
     <div class="consult__head">
       <div>
-        <p class="eyebrow reveal"><span class="num">04</span>Consultation</p>
+        <p class="eyebrow reveal"><span class="num">03</span>Consultation</p>
         <h2 class="h2 reveal d1">1:1 문의 <em>게시판</em></h2>
         <p class="lede reveal d2">
           남겨 주신 글은 외부에 공개되지 않고 원장에게만 바로 전달됩니다. (평일·주말 10:00 – 22:00 순차 답변)
@@ -1441,6 +1403,14 @@ dialog.privacy::backdrop{background:rgba(8,8,10,.62);backdrop-filter:blur(3px)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>
         비공개 · 원장 직접 확인
       </p>
+    </div>
+
+    <div class="consult__cta reveal">
+      <button class="btn btn--gold" type="button" id="btnWriteTop" data-write>
+        비밀글로 문의하기
+        <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="consult__cta-hint">연락처를 남기지 않아도 비밀번호로 답변을 확인하실 수 있습니다.</p>
     </div>
 
     <p class="perks__label reveal">레슨 기본 제공</p>
@@ -1563,11 +1533,10 @@ dialog.privacy::backdrop{background:rgba(8,8,10,.62);backdrop-filter:blur(3px)}
       <p class="board__state" id="boardState">최근 문의 글을 불러오고 있습니다.</p>
 
       <div class="board__foot">
-        <button class="btn btn--gold" type="button" id="btnWrite">
+        <button class="board__write-link" type="button" id="btnWrite" data-write>
           비밀글로 문의하기
-          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </button>
-        <p class="board__hint">연락처를 남기지 않아도 비밀번호로 답변을 확인하실 수 있습니다.</p>
         <button class="board__admin" type="button" id="btnAdmin">관리자</button>
       </div>
     </div>
@@ -1705,6 +1674,60 @@ dialog.privacy::backdrop{background:rgba(8,8,10,.62);backdrop-filter:blur(3px)}
       <a class="way" href="tel:028226700">
         <b>전화 상담 02-822-6700</b>
         <span>당일 방문 · 급한 문의</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SHOWCASE ============================ -->
+<section class="section showcase" id="showcase">
+  <div class="sparkles" aria-hidden="true">
+    <svg class="sparkle s6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
+    <svg class="sparkle s7" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
+    <svg class="sparkle s8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
+    <svg class="sparkle s9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
+    <svg class="sparkle s18 sparkle--light" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
+    <svg class="sparkle s19 sparkle--deep" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
+    <svg class="sparkle s20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
+    <svg class="sparkle s21 sparkle--light" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
+    <svg class="sparkle s22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
+    <svg class="sparkle s23 sparkle--deep" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6C12.9 6.4 17.6 11.1 23.4 12 17.6 12.9 12.9 17.6 12 23.4 11.1 17.6 6.4 12.9 .6 12 6.4 11.1 11.1 6.4 12 .6Z"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="showcase__head">
+      <div>
+        <p class="eyebrow reveal"><span class="num">04</span>Channel</p>
+        <h2 class="h2 reveal d1">목소리는,<br><em>밖에서도 증명됩니다.</em></h2>
+      </div>
+      <p class="lede reveal d2">
+        매일 올라가는 보컬 리뷰와 레슨 현장. 어떤 방식으로 가르치는지,
+        영상으로 먼저 확인해 보세요.
+      </p>
+    </div>
+
+    <div class="channels">
+      <a class="channel reveal" href="https://www.youtube.com/@ygvocalcoach" target="_blank" rel="noopener">
+        <div class="channel__top">
+          <span class="channel__icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.5-.45-5.17a2.9 2.9 0 0 0-2.05-2.06C18.83 4.3 12 4.3 12 4.3s-6.83 0-8.5.47A2.9 2.9 0 0 0 1.45 6.83C1 8.5 1 12 1 12s0 3.5.45 5.17a2.9 2.9 0 0 0 2.05 2.06C5.17 19.7 12 19.7 12 19.7s6.83 0 8.5-.47a2.9 2.9 0 0 0 2.05-2.06C23 15.5 23 12 23 12zM9.9 15.4V8.6l5.9 3.4-5.9 3.4z"/></svg>
+          </span>
+          <span class="channel__ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+        <b>@ygvocalcoach</b>
+        <span>YouTube</span>
+        <p>보컬 리뷰 · 명곡 분석 · 레슨 클립. 매일 업로드되는 채널.</p>
+      </a>
+
+      <a class="channel reveal d1" href="https://blog.naver.com/cd3000xl" target="_blank" rel="noopener">
+        <div class="channel__top">
+          <span class="channel__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4.5h9.6L19 8.9V19.5H5z" stroke-linejoin="round"/><path d="M14.2 4.6v4.4h4.4" stroke-linejoin="round"/><path d="M8.2 12.4h7.6M8.2 16h5.2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="channel__ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+        <b>@cd3000xl</b>
+        <span>Naver Blog</span>
+        <p>레슨 이야기와 학원 소식, 목소리에 대한 기록.</p>
       </a>
     </div>
   </div>
@@ -2236,7 +2259,9 @@ dialog.privacy::backdrop{background:rgba(8,8,10,.62);backdrop-filter:blur(3px)}
     setTimeout(function () { try { document.getElementById('wAuthor').focus(); } catch (e) {} }, 60);
   }
 
-  document.getElementById('btnWrite').addEventListener('click', bdOpenWrite);
+  Array.prototype.forEach.call(document.querySelectorAll('#btnWrite, [data-write]'), function (b) {
+    b.addEventListener('click', bdOpenWrite);
+  });
 
   function bdFieldOf(input) { return input.closest('.field'); }
 
