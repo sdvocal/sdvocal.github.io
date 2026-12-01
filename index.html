@@ -2249,6 +2249,16 @@ dialog.privacy::backdrop{background:rgba(8,8,10,.62);backdrop-filter:blur(3px)}
   });
 
   /* ---- 글쓰기 ---- */
+  /* 문의 작성 페이지(작성 창) 도달 = 전환(lead). 한 페이지뷰 안에서 1회만 보냅니다.
+     검수 기준이 '작성 페이지 도달'이므로 창을 여는 순간 전환스크립트가 실행되어야
+     하고, 같은 방문에서 등록까지 해도 두 번 집계되지 않도록 막습니다. */
+  var bdLeadSent = false;
+  function bdLeadOnce() {
+    if (bdLeadSent) return;
+    bdLeadSent = true;
+    trackLeadConversion();
+  }
+
   function bdOpenWrite() {
     bdWritePane.hidden = false;
     bdWriteDone.hidden = true;
@@ -2256,8 +2266,14 @@ dialog.privacy::backdrop{background:rgba(8,8,10,.62);backdrop-filter:blur(3px)}
     bdWriteForm.reset();
     Array.prototype.forEach.call(bdWriteForm.querySelectorAll('.field.has-err'), function (f) { f.classList.remove('has-err'); });
     bdOpen(bdWriteDlg);
+    bdLeadOnce();
     setTimeout(function () { try { document.getElementById('wAuthor').focus(); } catch (e) {} }, 60);
   }
+
+  /* 링크(#write)로 문의 작성 페이지에 바로 들어올 수 있도록 노출합니다.
+     하단 네이버 스크립트가 로드된 뒤 이 함수를 호출해 창을 열고 전환을 보냅니다. */
+  window.sdOpenWrite = bdOpenWrite;
+  window.sdLeadOnce = bdLeadOnce;
 
   Array.prototype.forEach.call(document.querySelectorAll('#btnWrite, [data-write]'), function (b) {
     b.addEventListener('click', bdOpenWrite);
@@ -2302,7 +2318,7 @@ dialog.privacy::backdrop{background:rgba(8,8,10,.62);backdrop-filter:blur(3px)}
       bdWriteBtn.disabled = false;
       bdWriteBtn.innerHTML = '비밀글 등록 <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
       if (!res || !res.ok) { bdWriteFail.hidden = false; return; }
-      trackLeadConversion();
+      bdLeadOnce();
       bdDoneNo.textContent = res.no ? ('No.' + res.no) : '-';
       bdWritePane.hidden = true;
       bdWriteDone.hidden = false;
@@ -2453,6 +2469,13 @@ dialog.privacy::backdrop{background:rgba(8,8,10,.62);backdrop-filter:blur(3px)}
 <script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
 <script type="text/javascript">
 (function(){
+  /* 3) https://sdmusic.co.kr/#write 로 바로 들어온 경우 = 문의 작성 페이지 도달.
+     페이지 이동(새로고침) 없이 창만 열리는 구조라서, 이 진입에서 작성 창을 열고
+     전환(lead)을 1회 실행합니다. (네이버 전환검수·광고 리포트 기준) */
+  var h = (window.location.hash || '').toLowerCase();
+  var isWrite = (h === '#write' || h === '#writing' || h === '#board-write');
+  if (isWrite && typeof window.sdOpenWrite === 'function') { window.sdOpenWrite(); }
+
   if (!window.wcs_add) { window.wcs_add = {}; }
   if (!window.wcs || typeof window.wcs_do !== 'function') return;
 
@@ -2468,6 +2491,9 @@ dialog.privacy::backdrop{background:rgba(8,8,10,.62);backdrop-filter:blur(3px)}
   /* 2) 네이버 애널리틱스 계정 페이지뷰 */
   window.wcs_add["wa"] = "87dce173e72ad8";
   window.wcs_do();
+
+  /* 3) #write 진입이면 문의 작성 페이지 도달 전환(lead) 1회 전송 */
+  if (isWrite && typeof window.sdLeadOnce === 'function') { window.sdLeadOnce(); }
 })();
 </script>
 </body>
