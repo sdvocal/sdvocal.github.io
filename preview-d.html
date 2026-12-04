@@ -2453,9 +2453,20 @@ dialog.privacy::backdrop{background:rgba(7,20,14,.62);backdrop-filter:blur(3px)}
 
   bdLoadList();
 
-  /* D안 시안 미리보기 — 네이버 광고 전환(lead)·애널리틱스 전송은 하지 않습니다.
-     (라이브 index.html 의 전환 검수·집계와 섞이지 않도록 비활성) */
-  function trackLeadConversion(){ /* no-op in preview */ }
+  /* 네이버 전환 추적(lead) — 광고 전환 계정(s_1c5b081705c0)으로 전송한 뒤
+     애널리틱스 계정(87dce173e72ad8)으로 되돌립니다. */
+  var WA_AD_CONV = 's_1c5b081705c0';
+  var WA_ANALYTICS = '87dce173e72ad8';
+  function trackLeadConversion(){
+    try{
+      if (!window.wcs) return;
+      if (!window.wcs_add) { window.wcs_add = {}; }
+      var prev = window.wcs_add["wa"] || WA_ANALYTICS;
+      window.wcs_add["wa"] = WA_AD_CONV;
+      if (typeof window.wcs.trans === 'function'){ window.wcs.trans({type:'lead'}); }
+      window.wcs_add["wa"] = prev;
+    }catch(err){}
+  }
 
   /* ---------- smooth scroll offset for fixed nav ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
@@ -2474,14 +2485,45 @@ dialog.privacy::backdrop{background:rgba(7,20,14,.62);backdrop-filter:blur(3px)}
 })();
 </script>
 
-<!-- D안 시안 미리보기 — 네이버 애널리틱스·광고 전환 스크립트는 넣지 않습니다.
-     (라이브 index.html 의 검수·집계에 영향이 없도록)
-     #write 로 바로 들어온 경우에만 작성 창을 열어 줍니다. -->
+<!-- ============================================================
+     네이버 스크립트 한 번 로드 + 계정을 바꿔 가며 순차 호출
+     · 네이버 검색광고 전환추적 : s_1c5b081705c0
+     · 네이버 애널리틱스       : 87dce173e72ad8
+     wcs_add["wa"] 는 전역 값 하나뿐이라 두 번 로드하면 뒤 값이 앞 값을
+     덮어씁니다. 그래서 wcslog.js 는 한 번만 불러오고(wcs.naver.net 과
+     wcs.pstatic.net 은 같은 파일입니다), 계정을 바꿔 가며 wcs_do() 를
+     호출합니다. 상담 폼 전환 전송도 같은 방식으로 계정을 잠시 바꿔 보냅니다.
+     전환추적 계정으로 wa 를 맞춘 직후에는 wcs.inflow("sdmusic.co.kr") 로
+     광고 클릭 정보를 저장합니다(전환 귀속 필수).
+     ============================================================ -->
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
 <script type="text/javascript">
 (function(){
+  /* 3) https://sdmusic.co.kr/#write 로 바로 들어온 경우 = 문의 작성 페이지 도달.
+     페이지 이동(새로고침) 없이 창만 열리는 구조라서, 이 진입에서 작성 창을 열고
+     전환(lead)을 1회 실행합니다. (네이버 전환검수·광고 리포트 기준) */
   var h = (window.location.hash || '').toLowerCase();
   var isWrite = (h === '#write' || h === '#writing' || h === '#board-write');
   if (isWrite && typeof window.sdOpenWrite === 'function') { window.sdOpenWrite(); }
+
+  if (!window.wcs_add) { window.wcs_add = {}; }
+  if (!window.wcs || typeof window.wcs_do !== 'function') return;
+
+  /* 1) 네이버 검색광고 전환추적 계정 페이지뷰 */
+  window.wcs_add["wa"] = "s_1c5b081705c0";
+
+  /* 1-1) 유입(광고 클릭 정보 ci·tr·et…) 저장 — 전환이 광고에 귀속되도록
+     하는 공식 필수 호출. wcs_add["wa"] 설정 직후, wcs_do() 직전에 둡니다. */
+  if (typeof window.wcs.inflow === 'function') { window.wcs.inflow("sdmusic.co.kr"); }
+
+  window.wcs_do();
+
+  /* 2) 네이버 애널리틱스 계정 페이지뷰 */
+  window.wcs_add["wa"] = "87dce173e72ad8";
+  window.wcs_do();
+
+  /* 3) #write 진입이면 문의 작성 페이지 도달 전환(lead) 1회 전송 */
+  if (isWrite && typeof window.sdLeadOnce === 'function') { window.sdLeadOnce(); }
 })();
 </script>
 </body>
